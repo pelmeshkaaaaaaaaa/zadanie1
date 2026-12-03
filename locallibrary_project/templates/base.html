@@ -51,6 +51,10 @@
         <li><a href="{% url 'my-borrowed' %}">Мои книги</a></li>
         {% if perms.catalog.can_mark_returned %}
         <li><a href="{% url 'all-borrowed' %}">Все выданные книги</a></li>
+          {% if perms.catalog.can_mark_returned %}
+   <li><a href="{% url 'all-borrowed' %}">Все выданные книги</a></li>
+   <li><a href="{% url 'author-create' %}">Добавить автора</a></li>
+  {% endif %}
 {% endif %}
       </ul>
 
