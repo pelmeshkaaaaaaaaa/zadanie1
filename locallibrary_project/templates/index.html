@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+  <h1>LocalLibrary</h1>
+  <p>Добро пожаловать в сайт библиотеки.</p>
+
+  <h2>В библиотеке следующее количество записей:</h2>
+  <ul>
+    <li><strong>Книг:</strong> {{ num_books }}</li>
+    <li><strong>Экземпляров:</strong> {{ num_instances }}</li>
+    <li><strong>Экземпляров в наличии:</strong> {{ num_instances_available }}</li>
+    <li><strong>Авторов:</strong> {{ num_authors }}</li>
+  </ul>
+
+  <p>
+    Вы посещали эту страницу {{ num_visits }}
+    {% if num_visits == 1 %}раз{% else %}раз(а){% endif %}.
+  </p>
+{% endblock %}

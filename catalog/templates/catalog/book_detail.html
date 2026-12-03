@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+  <h1>Название: {{ book.title }}</h1>
+
+  {% if book.author %}
+    <p><strong>Автор:</strong> <a href="{{ book.author.get_absolute_url }}">{{ book.author }}</a></p>
+  {% endif %}
+  <p><strong>Описание:</strong> {{ book.summary }}</p>
+  <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+  {% if book.language %}
+    <p><strong>Язык:</strong> {{ book.language }}</p>
+  {% endif %}
+  <p><strong>Жанр:</strong> {{ book.genre.all|join:", " }}</p>
+
+  <h2>Экземпляры</h2>
+  {% if book.bookinstance_set.all %}
+    {% for copy in book.bookinstance_set.all %}
+      <hr>
+      <p>
+        <strong>Статус:</strong>
+        {% if copy.status == 'a' %}В наличии{% elif copy.status == 'o' %}На руках{% elif copy.status == 'r' %}Забронирован{% else %}На обслуживании{% endif %}
+      </p>
+      <p><strong>Издание:</strong> {{ copy.imprint }}</p>
+      {% if copy.due_back %}
+        <p><strong>Возврат до:</strong> {{ copy.due_back }}</p>
+      {% endif %}
+      <p><strong>ID:</strong> {{ copy.id }}</p>
+    {% endfor %}
+  {% else %}
+    <p>Экземпляров этой книги пока нет.</p>
+  {% endif %}
+{% endblock %}

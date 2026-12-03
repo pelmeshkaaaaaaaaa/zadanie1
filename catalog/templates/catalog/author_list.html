@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Все авторы{% endblock %}
+
+{% block content %}
+  <h1>Список авторов</h1>
+
+  {% if author_list %}
+    <ul>
+      {% for author in author_list %}
+        <li>
+          <a href="{{ author.get_absolute_url }}">{{ author }}</a>
+          ({{ author.date_of_birth|default:"" }} – {{ author.date_of_death|default:"" }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Авторов пока нет.</p>
+  {% endif %}
+{% endblock %}
