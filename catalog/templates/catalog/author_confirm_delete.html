@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление автора{% endblock %}
+
+{% block content %}
+  <h1>Удаление автора</h1>
+  <p>Вы точно хотите удалить автора: <strong>{{ author }}</strong>?</p>
+
+  <form action="" method="POST">
+    {% csrf_token %}
+    <button type="submit">Да, удалить</button>
+    <a href="{{ author.get_absolute_url }}">Отмена</a>
+  </form>
+{% endblock %}
