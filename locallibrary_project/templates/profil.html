@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+  <h1>Профиль пользователя</h1>
+
+  <p><strong>Логин:</strong> {{ user.get_username }}</p>
+  {% if user.email %}
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  {% endif %}
+  <p><strong>Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</p>
+
+  <p>
+    <a href="{% url 'index' %}">На главную</a>
+    {% if user.is_staff %}
+      | <a href="{% url 'admin:index' %}">Админка</a>
+    {% endif %}
+  </p>
+
+  <form method="post" action="{% url 'vihod' %}">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+  </form>
+{% endblock %}

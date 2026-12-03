@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LocalLibrary{% endblock %}</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 240px;
+      background: #f3f4f6;
+      padding: 20px;
+      border-right: 1px solid #d1d5db;
+      box-sizing: border-box;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+    .sidebar li {
+      margin-bottom: 10px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: #1f2937;
+    }
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+    .content {
+      flex: 1;
+      padding: 24px 32px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    {% block sidebar %}
+      <h2>LocalLibrary</h2>
+      <ul>
+        <li><a href="{% url 'index' %}">Главная</a></li>
+        <li><a href="{% url 'books' %}">Все книги</a></li>
+        <li><a href="{% url 'authors' %}">Все авторы</a></li>
+        <li><a href="{% url 'my-borrowed' %}">Мои книги</a></li>
+        {% if perms.catalog.can_mark_returned %}
+        <li><a href="{% url 'all-borrowed' %}">Все выданные книги</a></li>
+{% endif %}
+      </ul>
+
+      <hr>
+
+      <ul>
+        {% if user.is_authenticated %}
+          <li>Пользователь: <strong>{{ user.get_username }}</strong></li>
+          <li><a href="{% url 'profil' %}">Профиль</a></li>
+          {% if user.is_staff %}
+            <li><a href="{% url 'admin:index' %}">Админ-панель</a></li>
+          {% endif %}
+          <li>
+            <form method="post" action="{% url 'vihod' %}">
+              {% csrf_token %}
+              <button type="submit">Выйти</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'vhod' %}">Войти</a></li>
+          <li><a href="{% url 'registraciya' %}">Регистрация</a></li>
+        {% endif %}
+      </ul>
+    {% endblock %}
+  </aside>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
