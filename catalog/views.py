@@ -9,7 +9,7 @@ from django.contrib.auth.decorators import permission_required
 from django.urls import reverse, reverse_lazy
 from django.views.generic.edit import CreateView, DeleteView, UpdateView
 from .forms import RenewBookForm
-from .models import Author, BookInstance
+from .models import Author, BookInstance, Book, Genre
 from django.http import HttpResponseRedirect
 
 def index(request):
@@ -128,3 +128,16 @@ def renew_book_librarian(request, pk):
         'book_instance': book_instance,
     }
     return render(request, 'catalog/book_renew_librarian.html', context)
+
+class BookCreate(PermissionRequiredMixin, CreateView):
+    model = Book
+    permission_required = 'catalog.can_mark_returned'
+    fields = ['title', 'author', 'summary', 'isbn', 'genre', 'language']
+    template_name = 'catalog/book_form.html'
+
+
+class GenreCreate(PermissionRequiredMixin, CreateView):
+    model = Genre
+    permission_required = 'catalog.can_mark_returned'
+    fields = ['name']
+    template_name = 'catalog/genre_form.html'
